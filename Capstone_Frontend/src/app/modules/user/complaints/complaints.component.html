@@ -1,0 +1,36 @@
+<app-navbar></app-navbar>
+
+<div class="complaints-container">
+
+  <h2>My Complaints</h2>
+  <div class="complaint-box">
+    <h3>Raise a Complaint</h3>
+
+    <label>Subject</label>
+    <input type="text" [(ngModel)]="subject" />
+
+    <label>Description</label>
+    <textarea rows="4" [(ngModel)]="description"></textarea>
+
+    <button (click)="submitComplaint()">Submit Complaint</button>
+
+    <p class="success" *ngIf="message">{{ message }}</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </div>
+  <div *ngIf="loading">Loading complaints...</div>
+
+  <div class="complaint-grid" *ngIf="!loading && complaints.length > 0">
+    <div class="complaint-box" *ngFor="let c of complaints">
+      <p><strong>ID:</strong> {{ c.complaintId }}</p>
+      <p><strong>Subject:</strong> {{ c.subject }}</p>
+      <p><strong>Description:</strong> {{ c.description }}</p>
+      <p><strong>Status:</strong> {{ c.status }}</p>
+    </div>
+  </div>
+
+  <p *ngIf="!loading && complaints.length === 0">
+    No complaints found.
+  </p>
+
+</div>
+

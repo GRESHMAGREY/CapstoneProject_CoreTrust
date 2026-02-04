@@ -1,0 +1,83 @@
+<app-navbar></app-navbar>
+ 
+<div class="accounts-container">
+ 
+  <h2>User Account</h2>
+ 
+  <div *ngIf="loading">Loading account...</div>
+ 
+  <div *ngIf="!loading && account" class="account-card">
+ 
+    <p><strong>Account ID:</strong> {{ account.accountId }}</p>
+    <p><strong>Account Number:</strong> {{ account.accountNumber }}</p>
+    <p><strong>Account Type:</strong> {{ account.accountType }}</p>
+    <p><strong>Status:</strong> {{ account.status }}</p>
+ 
+    <hr>
+ 
+    <p><strong>Full Name:</strong> {{ account.fullName }}</p>
+    <p><strong>Email:</strong> {{ account.email }}</p>
+    <p><strong>Mobile:</strong> {{ account.mobile }}</p>
+    <p><strong>Gender:</strong> {{ account.gender }}</p>
+    <p><strong>PAN Number:</strong> {{ account.panNumber }}</p>
+    <p><strong>Date of Birth:</strong> {{ account.dateOfBirth }}</p>
+ 
+    <p><strong>Branch:</strong> {{ getBranchName(account.branchId) }}</p>
+ 
+ 
+  </div>
+ 
+  <div *ngIf="!loading && !account" class="account-card">
+ 
+    <h3>Open New Account</h3>
+ 
+    <label>Full Name</label>
+    <input [(ngModel)]="fullName" type="text" />
+ 
+    <label>Email</label>
+    <input [(ngModel)]="email" type="email" />
+ 
+    <label>Gender</label>
+    <select [(ngModel)]="gender">
+      <option value="">Select</option>
+      <option value="MALE">Male</option>
+      <option value="FEMALE">Female</option>
+    </select>
+ 
+    <label>Date of Birth</label>
+    <input [(ngModel)]="dateOfBirth" type="date" />
+ 
+    <label>PAN Number</label>
+    <input [(ngModel)]="panNumber" type="text" />
+ 
+    <label>Mobile</label>
+    <input [(ngModel)]="mobile" type="text" />
+ 
+    <label>Account Type</label>
+    <select [(ngModel)]="accountType">
+      <option value="">Select</option>
+      <option value="SAVINGS">Savings</option>
+      <option value="CURRENT">Current</option>
+    </select>
+ 
+    <label>Branch</label>
+    <select [(ngModel)]="branchId">
+      <option value="">Select Branch</option>
+      <option *ngFor="let b of branches" [value]="b.branchId">
+        {{ b.branchName }} - {{ b.branchAddress }}
+      </option>
+    </select>
+ 
+    <label class="checkbox-line">
+  <input type="checkbox" [(ngModel)]="selfDeclaration" />
+  <span>I hereby declare the above details are correct</span>
+</label>
+ 
+    <button (click)="openAccount()">Open Account</button>
+ 
+    <p class="success" *ngIf="message">{{ message }}</p>
+ 
+  </div>
+ 
+</div>
+ 

@@ -1,0 +1,51 @@
+.bank-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #c1c1ca, #121353) !important;
+  padding: 10px 20px;
+  color: white;
+}
+ 
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+ 
+.nav-left img {
+  height: 50px;
+  margin-right: 10px;
+  border-radius: 100px;
+ 
+}
+ 
+.bank-title {
+  font-size: 20px;
+  font-weight: bold;
+  font-style: oblique;
+  color: #20203f;
+}
+ 
+.nav-center a {
+  margin: 0 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+ 
+.nav-center a:hover,
+.active-link {
+  text-decoration: underline;
+}
+ 
+.nav-right .logout-btn {
+    background: linear-gradient(135deg, #9c9cd4, hsl(239, 83%, 50%)) !important;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 50px;
+  cursor: pointer;
+}
+ 
+ 
+ 

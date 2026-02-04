@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+ 
+<div class="admin-accounts">
+ 
+  <h2>Manage Accounts</h2>
+ 
+  <div *ngIf="loading">Loading accounts...</div>
+ 
+  <table *ngIf="!loading" class="accounts-table">
+    <thead>
+      <tr>
+        <th>Account ID</th>
+        <th>Account Number</th>
+        <th>Full Name</th>
+        <th>Type</th>
+        <th>Branch</th>
+        <th>Customer ID</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+ 
+    <tbody>
+      <tr *ngFor="let acc of accounts">
+        <td>{{ acc.accountId }}</td>
+        <td>{{ acc.accountNumber }}</td>
+        <td>{{ acc.fullName }}</td>
+        <td>{{ acc.accountType }}</td>
+        <td>{{ getBranchName(acc.branchId) }}</td>
+        <td>{{ acc.customerId }}</td>
+        <td>{{ acc.status }}</td>
+ 
+        <td>
+          <button class="btn approve"
+            *ngIf="acc.status === 'PENDING'"
+            (click)="approve(acc.accountId)">
+            Approve
+          </button>
+ 
+          <button class="btn reject"
+            *ngIf="acc.status === 'PENDING'"
+            (click)="reject(acc.accountId)">
+            Reject
+          </button>
+ 
+          <span *ngIf="acc.status !== 'PENDING'">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+ 
+</div>

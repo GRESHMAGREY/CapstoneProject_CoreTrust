@@ -1,0 +1,60 @@
+.admin-loans {
+  padding: 32px;
+  min-height: calc(100vh - 64px);
+  background:
+    linear-gradient(
+      rgba(55, 59, 96, 0.4),
+      rgba(112, 142, 232, 0.5)
+    ),
+    url('../../../../assets/logo.jpg') center / cover no-repeat;
+  
+  min-height: calc(100vh - 60px);
+}
+
+.admin-loans h2 {
+  margin-bottom: 22px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.loans-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(79,70,229,0.12);
+}
+
+.loans-table th,
+.loans-table td {
+  padding: 14px 16px;
+}
+
+.loans-table th {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+  font-weight: 600;
+}
+
+.loans-table tr:not(:last-child) td {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* BUTTONS */
+.btn.approve {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  border-radius: 20px;
+}
+
+.btn.reject {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border-radius: 20px;
+}
+.admin-page-content {
+  margin-left: 240px;
+  padding: 32px;
+}

@@ -1,0 +1,117 @@
+<app-navbar></app-navbar>
+<div class="cards-container">
+  <h2>My Credit Cards</h2>
+  <div class="top-section">
+    <div class="card-form" [class.disabled]="!isAccountApproved">
+      <h3>Apply for Credit Card</h3>
+      <label>Account ID</label>
+      <input type="number" [value]="accountId" disabled />
+      <label>Occupation Type</label>
+      <select [(ngModel)]="occupationType" [disabled]="!isAccountApproved">
+        <option value="">Select</option>
+        <option value="EMPLOYED">Employed</option>
+        <option value="SALARIED">Salaried</option>
+        <option value="BUSINESS">Business</option>
+        <option value="SELF_EMPLOYED">Self Employed</option>
+        <option value="STUDENT">Student</option>
+        <option value="RETIRED">Retired</option>
+      </select>
+ 
+      <label>Monthly Income</label>
+      <input
+        type="number"
+        [(ngModel)]="monthlyIncome"
+        [disabled]="!isAccountApproved"/>
+       <p *ngIf="creditScore !== null" class="score-text">
+        Your Credit Score: {{ creditScore }}
+      </p>
+ 
+      <label>Card Type</label>
+      <select
+        [(ngModel)]="cardType"
+        (change)="onCardTypeChange()"
+        [disabled]="!isAccountApproved"
+      >
+        <option value="">Select</option>
+        <option value="SILVER">Silver</option>
+        <option value="GOLD">Gold</option>
+        <option value="PLATINUM">Platinum</option>
+        <option value="DIAMOND">Diamond</option>
+        <option value="RUBY">Ruby</option>
+      </select>
+ 
+      <label>Credit Limit (Auto)</label>
+      <input type="number" [value]="creditLimit" disabled />
+ 
+      <button (click)="applyCard()" [disabled]="!isAccountApproved">
+        Apply Credit Card
+      </button>
+ 
+      <p class="error" *ngIf="message">{{ message }}</p>
+    </div>
+     <div class="rules-card">
+      <h3>Eligibility & Credit Limit Guide</h3>
+ 
+      <p class="rules-note">
+        Note: Final card type and credit limit are decided by backend based on your Credit Score.
+        If you request more than allowed, backend will automatically reduce it to the maximum cap.
+      </p>
+ 
+      <div class="rules-grid">
+         <div class="rules-box">
+          <h4>Credit Score → Card Type</h4>
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>Score Range</th>
+                <th>Card</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>600 – 649</td><td>SILVER</td></tr>
+              <tr><td>650 – 699</td><td>GOLD</td></tr>
+              <tr><td>700 – 749</td><td>PLATINUM</td></tr>
+              <tr><td>750 – 799</td><td>DIAMOND</td></tr>
+              <tr><td>800+</td><td>RUBY</td></tr>
+            </tbody>
+          </table>
+        </div>
+         <div class="rules-box">
+          <h4>Card Type → Max Credit Limit</h4>
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>Card</th>
+                <th>Max Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>SILVER</td><td>₹50,000</td></tr>
+              <tr><td>GOLD</td><td>₹1,00,000</td></tr>
+              <tr><td>PLATINUM</td><td>₹2,00,000</td></tr>
+              <tr><td>DIAMOND</td><td>₹5,00,000</td></tr>
+              <tr><td>RUBY</td><td>₹10,00,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+ 
+      </div>
+    </div>
+ 
+  </div>
+  <div *ngIf="loading">Loading credit cards...</div>
+ 
+  <div class="card-grid" *ngIf="!loading && cards.length > 0">
+    <div class="credit-card" *ngFor="let c of cards" [ngClass]="getCardClass(c.cardType)">
+      <p><strong>Card ID:</strong> {{ c.cardId }}</p>
+      <p><strong>Type:</strong> {{ c.cardType }}</p>
+      <p><strong>Limit:</strong> ₹{{ c.creditLimit }}</p>
+      <p><strong>Status:</strong> {{ c.status }}</p>
+    </div>
+  </div>
+ 
+  <p class="no-cards" *ngIf="!loading && cards.length === 0">
+    No credit cards found.
+  </p>
+ 
+</div>

@@ -1,0 +1,67 @@
+.admin-credit-cards {
+  padding: 32px;
+  background:
+    linear-gradient(
+      rgba(247, 244, 244, 0.4),
+      rgba(16, 18, 24, 0.9)
+    ),
+    url('../../../../assets/img1.jpg') center / cover no-repeat;
+  min-height: calc(100vh - 60px);
+}
+ 
+.admin-credit-cards h2 {
+  margin-bottom: 22px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #d4d9e4;
+}
+ 
+/* ✅ UPDATED: wrapper for scroll (table stays normal) */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+}
+ 
+/* ✅ UPDATED: table will stretch fully, no extra white space */
+.cards-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(79, 70, 229, 0.12);
+  table-layout: auto;
+}
+ 
+.cards-table th,
+.cards-table td {
+  padding: 14px 16px;
+  white-space: nowrap; /* keep data in one line */
+}
+ 
+.cards-table th {
+  background: linear-gradient(135deg, #a8a6cb, #6b6dcb);
+  color: white;
+  font-weight: 600;
+}
+ 
+.cards-table tr:not(:last-child) td {
+  border-bottom: 1px solid #e5e7eb;
+}
+ 
+/* BUTTONS */
+.btn.approve {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  border-radius: 20px;
+}
+ 
+.btn.reject {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border-radius: 20px;
+}
+ 
+ 
+ 

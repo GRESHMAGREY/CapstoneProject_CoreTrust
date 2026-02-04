@@ -1,0 +1,125 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8%;
+  background:
+    linear-gradient(
+      rgba(24, 24, 24, 0.9),
+      rgba(16, 18, 24, 0.5)
+    ),
+    url('../../../../assets/landing-bg.jpg') center / cover no-repeat;
+}
+.login-card {
+  width: 380px;
+  padding: 32px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+
+  animation: slideIn 0.9s ease-out;
+}
+
+.login-card h2 {
+  margin-bottom: 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.login-card .subtitle {
+  margin-bottom: 22px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 22px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+}
+
+.admin-login-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+  border-radius: 22px;
+  background: transparent;
+  border: 1px solid #6366f1;
+  color: #4f46e5;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.links {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #475569;
+}
+
+.links a {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    justify-content: center;
+    padding-right: 0;
+  }
+  .login-card {
+    width: 90%;
+  }
+}

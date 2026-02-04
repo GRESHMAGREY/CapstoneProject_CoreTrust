@@ -1,0 +1,76 @@
+<nav class="bank-navbar">
+  <div class="nav-left">
+    <img src="assets/logo.jpg" alt="Bank Logo" />
+    <span class="bank-title">CoreTrust </span>
+  </div>
+  <div class="nav-center">
+    <ng-container *ngIf="role === 'CUSTOMER'">
+      <a routerLink="/user/dashboard" routerLinkActive="active-link">
+        Dashboard
+      </a>
+      <a routerLink="/user/profile" routerLinkActive="active-link">
+        Profile
+      </a>
+      <a routerLink="/user/accounts" routerLinkActive="active-link">
+        Accounts
+      </a>
+      <a routerLink="/user/loans" routerLinkActive="active-link">
+        Loans
+      </a>
+      <a routerLink="/user/credit-cards" routerLinkActive="active-link">
+        Credit Cards
+      </a>
+      <a routerLink="/user/investments" routerLinkActive="active-link">
+        Investments
+      </a>
+      <a routerLink="/user/complaints" routerLinkActive="active-link">
+        Complaints
+      </a>
+    </ng-container>
+    <ng-container *ngIf="role === 'ADMIN'">
+      
+      <a routerLink="/admin/users" routerLinkActive="active-link">
+        Users
+      </a>
+      <a routerLink="/admin/accounts" routerLinkActive="active-link">
+        Accounts
+      </a>
+      <a routerLink="/admin/loans" routerLinkActive="active-link">
+        Loans
+      </a>
+      <a routerLink="/admin/credit-cards" routerLinkActive="active-link">
+        Credit Cards
+      </a>
+      <a routerLink="/admin/complaints" routerLinkActive="active-link">
+        Complaints
+      </a>
+      <a routerLink="/admin/profile" routerLinkActive="active-link">
+        Profile
+      </a>
+    </ng-container>
+  </div>
+  <div class="nav-right">
+    <button class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

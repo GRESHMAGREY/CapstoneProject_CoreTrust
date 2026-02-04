@@ -1,0 +1,53 @@
+<!-- NAVBAR -->
+<mat-toolbar class="landing-navbar">
+  <div class="brand">
+    <img src="/assets/logo.jpg" class="brand-logo" alt="CoreTrust Bank" />
+    <span class="logo-text">CoreTrust Bank</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <button mat-raised-button class="login-btn" (click)="goToLogin()">
+    Login
+  </button>
+</mat-toolbar>
+
+<!-- BODY -->
+<div class="landing-container">
+
+  <!-- LEFT -->
+  <section class="left-section">
+    <h1 class="hero-title">
+      Banking built on<br />
+      <span>Trust & Security</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Secure, digital-first banking for accounts, loans,
+      credit cards, and investments.
+    </p>
+
+    <div class="feature-grid">
+      <div class="feature-card">Accounts</div>
+      <div class="feature-card">Loans</div>
+      <div class="feature-card">Credit Cards</div>
+      <div class="feature-card">Investments</div>
+    </div>
+  </section>
+
+  <!-- RIGHT -->
+  <section class="right-section">
+  <div class="image-frame">
+    <div class="slider">
+      <img
+        *ngFor="let img of images; let i = index"
+        [src]="img"
+        class="hero-image slide"
+        [class.active]="i === currentIndex"
+      />
+    </div>
+  </div>
+</section>
+
+
+</div>

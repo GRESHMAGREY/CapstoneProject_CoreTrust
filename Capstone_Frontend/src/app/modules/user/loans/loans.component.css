@@ -1,0 +1,151 @@
+.loans-container {
+  padding: 30px;
+  background:
+    linear-gradient(
+      rgba(55, 59, 96, 0.4),
+      rgba(112, 142, 232, 0.5)
+    ),
+    url('../../../../assets/landing3.jpg') center / cover no-repeat;
+ 
+  min-height: calc(100vh - 60px);
+}
+ 
+.loan-card {
+  background: linear-gradient(
+      rgba(232, 234, 247, 0.9),
+      rgba(139, 159, 218, 0.9)
+    );
+  padding: 20px;
+  margin-bottom: 20px;
+  max-width: 500px;
+  border-radius: 40px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+ 
+.loan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+ 
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+ 
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+}
+ 
+button {
+  margin-top: 15px;
+  padding: 10px;
+  background: #3f773d;
+  border-radius: 40px;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+ 
+.success {
+  color: green;
+  margin-top: 10px;
+}
+ 
+.emi-box {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.loans-container h2 {
+  color: #ffffff;              
+  font-weight: 500;           
+  font-size: 32px;      
+  margin-bottom: 25px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.checkbox-line input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+ 
+.checkbox-line span {
+  line-height: 1.2;
+}
+
+
+.emi-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.emi-info-card {
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.95),
+    rgba(230, 235, 255, 0.95)
+  );
+  padding: 15px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+}
+
+.emi-info-card h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.emi-info-card p {
+  margin: 4px 0;
+  font-weight: 600;
+  color: #333;
+}
+
+
+
+.loan-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.loan-layout .loan-card {
+  flex: 0 0 380px; 
+}
+
+.emi-section {
+  flex: 1;
+}
+
+
+@media (max-width: 992px) {
+  .loan-layout {
+    flex-direction: column;
+  }
+
+  .loan-layout .loan-card {
+    width: 100%;
+  }
+}
+
+.error{
+  color: red;
+  font-weight: bold;
+}

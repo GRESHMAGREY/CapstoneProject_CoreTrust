@@ -1,0 +1,63 @@
+<app-navbar></app-navbar>
+ 
+<div class="toast" *ngIf="showToast">{{ toastMessage }}</div>
+ 
+<div class="user-dashboard">
+ 
+  <div class="dashboard-header">
+    <h2>Hello {{ userName }}</h2>
+    <p class="subtitle">
+      Manage your accounts, loans, cards, investments, and complaints securely
+    </p>
+  </div>
+ 
+  <div class="card-grid">
+ 
+    <div class="info-card">
+      <h3>Account</h3>
+ 
+      <ng-container *ngIf="account; else noAccount">
+        <p>Account Number: <strong>{{ account.accountNumber }}</strong></p>
+        <p class="status"
+           [class.success]="account.status === 'APPROVED'"
+           [class.warning]="account.status !== 'APPROVED'">
+          {{ account.status }}
+        </p>
+      </ng-container>
+ 
+      <ng-template #noAccount>
+        <p class="status warning">No account found</p>
+        <span class="label">Open an account to continue</span>
+      </ng-template>
+    </div>
+ 
+    <div class="info-card" [class.disabled]="!isAccountApproved">
+      <h3>Loans</h3>
+      <div class="count">{{ isAccountApproved ? loans.length : 0 }}</div>
+      <div class="label">
+        {{ isAccountApproved ? 'Active / Applied' : 'Account approval required' }}
+      </div>
+    </div>
+ 
+    <div class="info-card" [class.disabled]="!isAccountApproved">
+      <h3>Credit Cards</h3>
+      <div class="count">{{ isAccountApproved ? cards.length : 0 }}</div>
+      <div class="label">
+        {{ isAccountApproved ? 'Issued / Pending' : 'Account approval required' }}
+      </div>
+    </div>
+ 
+    <div class="info-card">
+      <h3>Investments</h3>
+      <div class="count">{{ investments.length }}</div>
+      <div class="label">Suggested Plans</div>
+    </div>
+ 
+    <div class="info-card">
+      <h3>Complaints</h3>
+      <div class="count">{{ complaints.length }}</div>
+      <div class="label">Total Raised</div>
+    </div>
+ 
+  </div>
+</div>

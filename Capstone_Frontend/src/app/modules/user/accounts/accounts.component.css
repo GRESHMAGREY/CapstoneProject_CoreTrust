@@ -1,0 +1,70 @@
+.accounts-container {
+  padding: 30px;
+  background:
+    linear-gradient(
+      rgba(24, 24, 24, 0.5),
+      rgba(16, 18, 24, 0.5)
+    ),
+    url('../../../../assets/landing2.jpg') center / cover no-repeat;
+    min-height: calc(100vh - 60px);
+}
+.account-card {
+  background:linear-gradient(
+      rgba(172, 182, 228, 0.5),
+      rgba(111, 128, 179, 0.5)
+    );
+  padding: 20px;
+  max-width: 500px;
+  border-radius: 40px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+ 
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+ 
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+}
+ 
+button {
+  margin-top: 15px;
+  padding: 10px;
+  background: #489357;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 30px;
+}
+ 
+.success {
+  margin-top: 10px;
+  color: green;
+}
+.accounts-container h2 {
+  color: #ffffff;             
+  font-weight: 700;         
+  font-size: 32px;            
+  margin-bottom: 25px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+ 
+}
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.checkbox-line input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+ 
+.checkbox-line span {
+  line-height: 1.2;
+}

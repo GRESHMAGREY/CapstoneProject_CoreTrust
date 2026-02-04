@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+
+<div class="admin-loans">
+
+  <h2>Manage Loans</h2>
+
+  <div *ngIf="loading">Loading loans...</div>
+
+  <table *ngIf="!loading" class="loans-table">
+    <thead>
+      <tr>
+        <th>Loan ID</th>
+        <th>Loan Type</th>
+        <th>Amount</th>
+        <th>Tenure</th>
+        <th>EMI</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let loan of loans">
+        <td>{{ loan.loanId }}</td>
+        <td>{{ loan.loanType }}</td>
+        <td>₹{{ loan.loanAmount }}</td>
+        <td>{{ loan.tenure }} months</td>
+        <td>₹{{ loan.emi }}</td>
+        <td>{{ loan.status }}</td>
+
+        <td>
+          <button
+            *ngIf="loan.status === 'PENDING'"
+            class="btn approve"
+            (click)="updateStatus(loan.loanId, 'APPROVED')">
+            Approve
+          </button>
+
+          <button
+            *ngIf="loan.status === 'PENDING'"
+            class="btn reject"
+            (click)="updateStatus(loan.loanId, 'REJECTED')">
+            Reject
+          </button>
+
+          <span *ngIf="loan.status !== 'PENDING'">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

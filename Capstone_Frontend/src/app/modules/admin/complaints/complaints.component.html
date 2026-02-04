@@ -1,0 +1,44 @@
+<app-navbar></app-navbar>
+ 
+<div class="admin-complaints">
+ 
+  <h2>Manage Complaints</h2>
+ 
+  <div *ngIf="loading">Loading complaints...</div>
+ 
+  <table *ngIf="!loading" class="complaints-table">
+    <thead>
+      <tr>
+        <th>Complaint ID</th>
+        <th>User ID</th>
+        <th>Description</th>
+        <th>Subject</th> 
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+ 
+    <tbody>
+      <tr *ngFor="let c of complaints">
+        <td>{{ c.complaintId }}</td>
+        <td>{{ c.userId }}</td>
+        <td>{{ c.subject }}</td>
+        <td>{{ c.description }}</td>
+        <td>{{ c.status }}</td>
+ 
+        <td>
+          <button
+            *ngIf="c.status === 'OPEN'"
+            class="btn approve"
+            (click)="updateStatus(c.complaintId, 'RESOLVED')">
+            Resolve
+          </button>
+ 
+          <span *ngIf="c.status !== 'OPEN'">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+ 
+</div>
+ 

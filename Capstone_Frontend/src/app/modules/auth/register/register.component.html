@@ -1,0 +1,37 @@
+<div class="login-page">
+  <!-- REGISTER CARD -->
+  <div class="login-card">
+    <h2>First Time User</h2>
+    <p class="subtitle">Create your digital banking account</p>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" [(ngModel)]="username" />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" [(ngModel)]="password" />
+    </div>
+
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <input type="password" [(ngModel)]="confirmPassword" />
+    </div>
+
+    <div class="info-text">
+      Account Type: <strong>Customer</strong>
+    </div>
+
+    <button class="login-btn" (click)="register()">
+      Create Account
+    </button>
+
+    <div class="links">
+      <p>
+        Already registered?
+        <a routerLink="/login">Back to Login</a>
+      </p>
+    </div>
+  </div>
+</div>

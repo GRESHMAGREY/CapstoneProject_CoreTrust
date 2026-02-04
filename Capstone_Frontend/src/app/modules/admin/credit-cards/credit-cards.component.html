@@ -1,0 +1,57 @@
+<app-navbar></app-navbar>
+ 
+<div class="admin-credit-cards">
+ 
+  <h2>Manage Credit Cards</h2>
+ 
+  <div *ngIf="loading">Loading credit cards...</div>
+ 
+  <table *ngIf="!loading" class="cards-table">
+    <thead>
+      <tr>
+        <th>Card ID</th>
+        <th>Card Type</th>
+        <th>Credit Limit</th>
+        <th>Credit Score</th> 
+        <th>Monthly Income</th> 
+        <th>Occupation</th> 
+        <th>Customer ID</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+ 
+    <tbody>
+      <tr *ngFor="let card of cards">
+        <td>{{ card.cardId }}</td>
+        <td>{{ card.cardType }}</td>
+        <td>₹{{ card.creditLimit }}</td>
+
+        <td>{{ card.creditScore || '-' }}</td>
+        <td>{{ card.monthlyIncome || '-' }}</td>
+        <td>{{ card.occupationType || '-' }}</td>
+ 
+        <td>{{ card.customerId }}</td>
+        <td>{{ card.status }}</td>
+ 
+        <td>
+          <button
+            *ngIf="card.status === 'PENDING'"
+            class="btn approve"
+            (click)="updateStatus(card.cardId, 'APPROVED')">
+            Approve
+          </button>
+ 
+          <button
+            *ngIf="card.status === 'PENDING'"
+            class="btn reject"
+            (click)="updateStatus(card.cardId, 'REJECTED')">
+            Reject
+          </button>
+          <span *ngIf="card.status !== 'PENDING'">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+ 
+</div>

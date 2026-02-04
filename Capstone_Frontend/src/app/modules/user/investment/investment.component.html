@@ -1,0 +1,64 @@
+<app-navbar></app-navbar>
+<div class="investment-container">
+  <div class="top-header">
+    <h2>Personalized Investment Plans</h2>
+    <p class="subtitle">
+      Suggested based on your financial & credit profile
+    </p>
+ 
+    <p class="credit-label">
+      {{ creditScoreLabel }}
+    </p>
+  </div>
+ 
+  <div *ngIf="loading" class="loading-text">
+    Loading investment suggestions...
+  </div>
+ 
+  <div class="card-grid" *ngIf="!loading && hasSuggestions">
+ 
+    <div class="info-card" *ngFor="let inv of investments" (click)="openPlan(inv)">
+      <h3>{{ inv }}</h3>
+      <p class="label">Recommended for you</p>
+      <button class="view-btn">View Plan</button>
+    </div>
+ 
+  </div>
+ 
+  <p *ngIf="!loading && !hasSuggestions" class="no-data">
+    No investment suggestions available.
+  </p>
+ 
+</div>
+ 
+<div class="modal-overlay" *ngIf="selectedPlan" (click)="onOverlayClick($event)">
+  <div class="modal-box">
+ 
+    <div class="modal-header">
+      <h2>{{ selectedPlan.title }}</h2>
+      <button class="close-btn" (click)="closePlan()">✖</button>
+    </div>
+ 
+    <div class="modal-content">
+      <p><b>Risk Level:</b> {{ selectedPlan.risk }}</p>
+      <p><b>Investment Horizon:</b> {{ selectedPlan.horizon }}</p>
+      <p><b>Expected Returns:</b> {{ selectedPlan.returns }}</p>
+      <p><b>Recommended SIP:</b> {{ selectedPlan.sip }}</p>
+ 
+      <h4>Suggested Allocation</h4>
+      <ul>
+        <li *ngFor="let a of selectedPlan.allocation">{{ a }}</li>
+      </ul>
+ 
+      <h4>Why choose this plan?</h4>
+      <ul>
+        <li *ngFor="let p of selectedPlan.points">{{ p }}</li>
+      </ul>
+    </div>
+ 
+    <div class="modal-footer">
+      <button class="modal-action" (click)="closePlan()">Close</button>
+    </div>
+ 
+  </div>
+</div>

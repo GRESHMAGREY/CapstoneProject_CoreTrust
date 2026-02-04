@@ -1,0 +1,58 @@
+.complaints-container {
+  padding: 30px;
+  background:
+    linear-gradient(
+      rgba(202, 209, 244, 0.5),
+      rgba(203, 215, 249, 0.5)
+    ),
+    url('../../../../assets/landing-bg.jpg') center / cover no-repeat;
+  min-height: calc(100vh - 60px);
+}
+ 
+.complaint-box {
+   background:
+    linear-gradient(
+      rgba(237, 239, 244, 0.9),
+      rgba(135, 158, 227, 0.9)
+    );
+  padding: 20px;
+  margin-bottom: 20px;
+  max-width: 500px;
+  border-radius: 40px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+ 
+.complaint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+ 
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+ 
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+}
+ 
+button {
+  margin-top: 15px;
+  padding: 10px;
+  background: #43912f;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+}
+ 
+.success {
+  color: green;
+  margin-top: 10px;
+}
+ 
+ 

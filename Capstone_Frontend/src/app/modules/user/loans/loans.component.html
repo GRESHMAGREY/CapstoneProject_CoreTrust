@@ -1,0 +1,99 @@
+<app-navbar></app-navbar>
+
+<div class="loans-container">
+
+  <h2>My Loans</h2>
+  <div class="loan-layout">
+    <div class="loan-card">
+      <h3>Apply for Loan</h3>
+
+      <label>Account ID</label>
+      <input type="number" [(ngModel)]="accountId" readonly />
+
+      <label>Full Name</label>
+      <input type="text" [(ngModel)]="fullName" readonly />
+
+      <label>Loan Type</label>
+      <select [(ngModel)]="loanType" (change)="generateEmi()">
+        <option value="">Select</option>
+        <option value="PERSONAL">Personal</option>
+        <option value="HOME">Home</option>
+        <option value="GOLD">Gold</option>
+        <option value="CAR">Car</option>
+        <option value="BUSINESS">Business</option>
+      </select>
+
+      <label>Monthly Income</label>
+      <input type="number" [(ngModel)]="monthlyIncome" (input)="generateEmi()" />
+
+      <label>Occupation Type</label>
+      <select [(ngModel)]="occupationType">
+        <option value="">Select</option>
+        <option value="SALARIED">Salaried</option>
+        <option value="BUSINESS">Business</option>
+        <option value="SELF_EMPLOYED">Self Employed</option>
+      </select>
+
+      <label>Income Proof Type</label>
+      <select [(ngModel)]="incomeProofType">
+        <option value="">Select</option>
+        <option value="SALARY_SLIP">Salary Slip</option>
+        <option value="BANK_STATEMENT">Bank Statement</option>
+        <option value="SELF_DECLARATION">Self Declaration</option>
+      </select>
+
+      <label>
+        Loan Amount
+        <small *ngIf="maxLoanLimit">
+          (Maximum eligible – ₹{{ maxLoanLimit | number:'1.0-0' }})
+        </small>
+      </label>
+
+      <input type="number" [(ngModel)]="loanAmount" (input)="generateEmi()" />
+
+      <label>Choose EMI Plan</label>
+      <select [(ngModel)]="selectedEmi">
+        <option [ngValue]="null">Select EMI</option>
+        <option *ngFor="let e of emiOptions" [ngValue]="e">
+          {{ e.tenure }} months — ₹{{ e.emi }}/month
+        </option>
+      </select>
+
+      <label class="checkbox-line">
+        <input type="checkbox" [(ngModel)]="selfDeclaration" />
+        <span>I hereby declare the above details are correct</span>
+      </label>
+
+      <button (click)="applyLoan()">Apply Loan</button>
+
+      <p class="error" *ngIf="message">{{ message }}</p>
+    </div>
+    <div class="emi-section" *ngIf="loanType && monthlyIncome">
+      <div class="emi-card-grid">
+        <div class="emi-info-card" *ngFor="let e of emiOptions">
+          <h4>{{ loanType }} Loan</h4>
+          <p><strong>Tenure:</strong> {{ e.tenure }} months</p>
+          <p><strong>EMI:</strong> ₹{{ e.emi }}</p>
+          <p><strong>Interest Rate:</strong> {{ getInterestRate() }}%</p>
+          <p><strong>Max Eligible Loan:</strong> ₹{{ e.maxLoan | number:'1.0-0' }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="loading">Loading loans...</div>
+
+  <div class="loan-grid" *ngIf="!loading && loans.length">
+    <div class="loan-card" *ngFor="let loan of loans">
+      <p><strong>Loan ID:</strong> {{ loan.loanId }}</p>
+      <p><strong>Type:</strong> {{ loan.loanType }}</p>
+      <p><strong>Amount:</strong> ₹{{ loan.loanAmount }}</p>
+      <p><strong>Tenure:</strong> {{ loan.tenure }} months</p>
+      <p><strong>EMI:</strong> ₹{{ loan.emi }}</p>
+      <p><strong>Status:</strong> {{ loan.status }}</p>
+    </div>
+  </div>
+
+</div>
+

@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+
+<div class="admin-profile">
+
+  <h2>Admin Profile</h2>
+
+  <div *ngIf="loading">Loading profile...</div>
+
+  <div *ngIf="profileExists && !editMode" class="profile-form">
+
+    <p><strong>Full Name:</strong> {{ profile.fullName }}</p>
+    <p><strong>Email:</strong> {{ profile.email }}</p>
+    <p><strong>Phone Number:</strong> {{ profile.phoneNumber }}</p>
+    <p><strong>Address:</strong> {{ profile.address }}</p>
+
+    <button class="btn save" (click)="enableEdit()">
+      Edit Profile
+    </button>
+  </div>
+
+  <form
+    *ngIf="!loading && (!profileExists || editMode)"
+    (ngSubmit)="saveProfile()"
+    class="profile-form">
+
+    <label>
+      Full Name
+      <input type="text" [(ngModel)]="profile.fullName" name="fullName" required />
+    </label>
+
+    <label>
+      Email
+      <input type="email" [(ngModel)]="profile.email" name="email" required />
+    </label>
+
+    <label>
+      Phone Number
+      <input type="text" [(ngModel)]="profile.phoneNumber" name="phoneNumber" required />
+    </label>
+
+    <label>
+      Address
+      <textarea [(ngModel)]="profile.address" name="address" rows="3"></textarea>
+    </label>
+
+    <button type="submit" class="btn save">
+      {{ profileExists ? 'Update Profile' : 'Create Profile' }}
+    </button>
+
+  </form>
+
+</div>

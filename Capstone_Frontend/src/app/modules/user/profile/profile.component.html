@@ -1,0 +1,69 @@
+<app-navbar></app-navbar>
+<div class="profile-container">
+  <h2>User Profile</h2>
+  <div *ngIf="loading">Loading profile...</div>
+  <div class="profile-card" *ngIf="!loading && userBasic">
+    <p><strong>User ID:</strong> {{ userBasic.userId }}</p>
+    <p><strong>Username:</strong> {{ userBasic.username }}</p>
+    <p><strong>Role:</strong> {{ userBasic.role }}</p>
+ 
+    <hr>
+ 
+    <div *ngIf="noAccount">
+      <p>You have not opened a bank account yet.</p>
+ 
+      <button class="edit-btn" routerLink="/user/accounts">
+        Open Account
+      </button>
+    </div>
+     <div *ngIf="account">
+ 
+      <p><strong>Account ID:</strong> {{ account.accountId }}</p>
+      <p><strong>Account Number:</strong> {{ account.accountNumber }}</p>
+      <p><strong>Account Type:</strong> {{ account.accountType }}</p>
+      <p><strong>Status:</strong> {{ account.status }}</p>
+ 
+      <hr>
+ 
+      <div *ngIf="!editMode">
+ 
+        <p><strong>Full Name:</strong> {{ account.fullName }}</p>
+        <p><strong>Email:</strong> {{ account.email }}</p>
+        <p><strong>Mobile:</strong> {{ account.mobile }}</p>
+        <p><strong>Gender:</strong> {{ account.gender }}</p>
+        <p><strong>PAN:</strong> {{ account.panNumber }}</p>
+        <p><strong>Date of Birth:</strong> {{ account.dateOfBirth }}</p>
+ 
+        <button
+          class="edit-btn"
+          (click)="enableEdit()"
+          [disabled]="account.status !== 'APPROVED'">
+          Edit Profile
+        </button>
+ 
+      </div>
+      <div *ngIf="editMode">
+ 
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="account.fullName" />
+ 
+        <label>Email</label>
+        <input type="email" [(ngModel)]="account.email" />
+ 
+        <label>Mobile</label>
+        <input type="text" [(ngModel)]="account.mobile" />
+ 
+        <button class="update-btn" (click)="updateProfile()">
+          Update Profile
+        </button>
+      </div>
+ 
+      <p class="success" *ngIf="message">{{ message }}</p>
+ 
+    </div>
+ 
+  </div>
+ 
+</div>
+ 
+ 

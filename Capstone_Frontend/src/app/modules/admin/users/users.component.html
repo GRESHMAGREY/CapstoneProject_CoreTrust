@@ -1,0 +1,31 @@
+<app-navbar></app-navbar>
+ 
+<div class="admin-users">
+ 
+  <h2>Manage Users</h2>
+ 
+  <div *ngIf="loading">Loading users...</div>
+ 
+  <table *ngIf="!loading" class="users-table">
+    <thead>
+      <tr>
+        <th>User ID</th>
+        <th>Username</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+ 
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.userId }}</td>
+         <td>
+          {{ user.username }}
+        </td>
+         <td>
+          {{ user.role }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+ 
+</div>
